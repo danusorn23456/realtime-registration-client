@@ -4,7 +4,7 @@ import {
   RegistrationValues,
   StaffPresence,
   UseRegistrationFormErrors,
-} from '@/features/registration';
+} from '@/features/core/registration';
 import { createPatientIo } from '../services/patient-io';
 import { useEffect, useRef, useState } from 'react';
 

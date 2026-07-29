@@ -10,8 +10,8 @@ import {
   StaffPresencePortal,
   StaffPresenceStack,
   useRegistrationForm,
-} from '@/features/registration';
-import { usePatientRegistrationIo } from '../hooks/use-patient-registration-io';
+} from '@/features/core/registration';
+import { usePatientRegistrationIo } from '@/features/patient';
 
 /** Patient-facing screen: hosts the registration form, syncs edits realtime via `usePatientRegistrationIo`, and handles submission. */
 export const PatientRegistrationScreen = () => {

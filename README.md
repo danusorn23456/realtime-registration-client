@@ -9,14 +9,11 @@ one shared form:
   registrations and a live, read-only view of whichever one is selected,
   including which field the patient currently has focused.
 - Realtime sync happens over socket.io, not polling — see
-  [`documents/architecture.md`](documents/architecture.md) for the data flow,
-  [`documents/structure.md`](documents/structure.md) for what each folder
-  does, and [`documents/features.md`](documents/features.md) for what each
-  `features/*` folder does.
+  [`documents/architecture.md`](documents/architecture.md) for the data flow
+  and [`documents/structure.md`](documents/structure.md) for what each folder
+  does.
 - Talks to the companion `realtime-registration-server` project (Express +
   Socket.IO + SQLite) — this app has no backend of its own.
-- Making changes here? Read [`CONTRIBUTING.md`](CONTRIBUTING.md) first —
-  project-specific conventions that aren't obvious from the code alone.
 
 ## Prerequisites
 
@@ -56,6 +53,14 @@ one shared form:
 5. Open the two screens in separate tabs:
    - Patient: [http://localhost:3000/registration/form](http://localhost:3000/registration/form)
    - Staff: [http://localhost:3000/registration/tracker](http://localhost:3000/registration/tracker)
+
+## Documents
+
+- Structure: [documents/structure.md](documents/structure.md)
+- Architecture: [documents/architecture.md](documents/architecture.md)
+- Requirements: [documents/requirements.md](documents/requirements.md)
+- UI concept: [documents/design.md](documents/design.md)
+- User manual: [documents/user-manual.md](documents/user-manual.md)
 
 ## Learn More
 

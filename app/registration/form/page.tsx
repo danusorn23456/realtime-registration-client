@@ -3,7 +3,7 @@
 import dynamic from 'next/dynamic';
 
 const PatientRegistrationScreen = dynamic(
-  () => import('@/features/patient').then((mod) => mod.PatientRegistrationScreen),
+  () => import('@/views/patient-registration-section').then((mod) => mod.PatientRegistrationScreen),
   { ssr: false }
 );
 

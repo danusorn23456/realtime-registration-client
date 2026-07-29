@@ -3,7 +3,8 @@
 import dynamic from 'next/dynamic';
 
 const RegistrationTrackingScreen = dynamic(
-  () => import('@/features/staff').then((mod) => mod.RegistrationTrackingScreen),
+  () =>
+    import('@/views/registration-tracking-section').then((mod) => mod.RegistrationTrackingScreen),
   { ssr: false }
 );
 

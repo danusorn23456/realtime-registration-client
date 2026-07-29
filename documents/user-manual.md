@@ -166,5 +166,5 @@ Same call-staff-for-help flow as step 5, at mobile width:
 - Server: Express + Socket.IO in `realtime-registration-server/`, port `8000`
   (`/patient` and `/staff` namespaces).
 - Feature code: `features/patient`, `features/staff`, `features/registration`
-  (shared form/UI). See `documents/features.md` and
-  `documents/architecture.md` in this repo for implementation details.
+  (shared form/UI). See `documents/architecture.md` in this repo for
+  implementation details.

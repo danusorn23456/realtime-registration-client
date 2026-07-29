@@ -1,6 +1,10 @@
 'use client';
 
-import { RegistrationQueue, RegistrationSnapshot, StaffPresence } from '@/features/registration';
+import {
+  RegistrationQueue,
+  RegistrationSnapshot,
+  StaffPresence,
+} from '@/features/core/registration';
 import { io, Socket } from 'socket.io-client';
 
 export const staffIo: Socket<StaffIoServerToClient, StaffIoClientToServer> = io(
