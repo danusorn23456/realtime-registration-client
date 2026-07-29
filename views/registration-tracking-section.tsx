@@ -9,7 +9,8 @@ import {
   StaffPresencePortal,
   StaffPresenceStack,
   useRegistrationForm,
-} from '@/features/registration';
+} from '@/features/core/registration';
+
 import { useStaffRegistrationIo } from '@/features/staff';
 import { useParams, useRouter, useSearchParams } from 'next/navigation';
 import { useCallback, useEffect, useMemo } from 'react';

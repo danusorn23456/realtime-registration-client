@@ -4,7 +4,7 @@ import {
   RegistrationValues,
   StaffPresence,
   UseRegistrationFormErrors,
-} from '@/features/registration';
+} from '@/features/core/registration';
 import { io, Socket } from 'socket.io-client';
 
 export const createPatientIo = (): Socket<PatientIoServerToClient, PatientIoClientToServer> => {

@@ -1,3 +1,4 @@
+// Shared by `patient` and `staff` — do not import `patient` or `staff` from here.
 export * from './type';
 export * from './components/registration-form';
 export * from './components/registration-queue-list';

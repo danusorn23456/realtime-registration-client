@@ -2,109 +2,80 @@
 
 ```
 realtime-registration-client/
-├── app/
-│   ├── layout.tsx
-│   ├── page.tsx
-│   ├── not-found.tsx
-│   ├── globals.css
-│   └── registration/
-│       ├── form/
-│       │   └── page.tsx
-│       └── tracker/[[...rawId]]/
-│           └── page.tsx
-├── components/
-│   ├── index.ts
-│   ├── base-input.tsx
-│   ├── input.tsx
-│   ├── text-area.tsx
-│   ├── select.tsx
-│   ├── date-picker.tsx
-│   ├── phone-number.tsx
-│   └── button.tsx
-├── features/
-│   ├── patient/        (see documents/features.md)
-│   ├── staff/          (see documents/features.md)
-│   └── registration/   (see documents/features.md)
-├── utils/
-│   ├── index.ts
-│   ├── cn.ts
-│   └── local-storage.ts
-├── documents/
-├── public/
-├── next.config.ts
-├── tsconfig.json
-└── package.json
+├── app/                    # routing only, no business logic
+├── views/                  # composed screens — wire features together per route
+├── components/             # generic, reusable UI primitives — no business logic
+├── features/               # feature modules — each owns its own domain logic
+│   ├── core/               # shared feature modules — imported by sibling features, import none of them
+│   │   └── registration/   # e.g. shared form UI, hooks, and types for patient + staff
+│   ├── patient/            # patient-only domain logic
+│   └── staff/              # staff-only domain logic
+├── utils/                  # small, cross-cutting helper functions
+├── documents/               # project documentation (this file + architecture.md)
+└── public/                  # static assets
 ```
 
 ## `app/`
 
-Next.js App Router pages — routing only, no business logic.
+The routing layer. Each route stays a thin wrapper that `next/dynamic`-loads
+its screen from `views/` — no business logic should live here; it belongs in
+a feature module instead.
 
-- **`layout.tsx`** — the shell every page renders inside: sets page metadata
-  and the fixed top nav bar ("Registration.IO"), including the
-  `#staff-presence-slot` div the staff screen portals its presence stack
-  into (see `StaffPresencePortal` in `documents/features.md`).
-- **`page.tsx`** — `/`, the home screen. Two links: "Continue as Patient" →
-  `/registration/form`, "Continue as Staff" → `/registration/tracker`.
-- **`not-found.tsx`** — catches any unmatched route and redirects back to `/`.
-- **`globals.css`** — Tailwind entry point + global styles.
-- **`registration/form/page.tsx`** — `/registration/form`. Dynamically
-  imports and renders `PatientRegistrationScreen` with `ssr: false` (it's a
-  pure client component — socket connection, no server-renderable state).
-- **`registration/tracker/[[...rawId]]/page.tsx`** — `/registration/tracker`
-  and `/registration/tracker/:id`. The optional catch-all (`[[...rawId]]`)
-  is what lets the same route work with or without a selected registration
-  id. Dynamically imports `RegistrationTrackingScreen`, also `ssr: false`.
+## `views/`
+
+Composed screens: one file per route, each wiring together the feature
+hooks/components it needs into the actual layout the user sees (e.g.
+`patient-registration-section.tsx` combines `usePatientRegistrationIo` from
+`features/patient` with the shared form UI from `features/core/registration`).
+This is the one layer that's allowed to import from more than one feature at
+once — that's its job. `app/` routes lazy-load these via `next/dynamic` since
+they're client-only (socket connections, `localStorage`).
 
 ## `components/`
 
-Generic, feature-agnostic form primitives shared by both patient and staff
-screens: `Input`, `TextArea`, `Select`, `DatePicker`, `PhoneNumber`,
-`Button`, and `BaseInput` (the layout/label/error wrapper the others build
-on). None of these know about "registrations" — they just render a
-labeled, validatable field. Re-exported from `index.ts` so consumers import
-from `@/components`.
+Generic UI building blocks with no domain knowledge and no business logic —
+purely presentational, driven entirely by props. Reusable by any feature,
+not tied to a specific part of the app. If a component needs to know about
+the domain (fetching data, validation rules, app state), that logic belongs
+in `features/`, not here.
 
 ## `features/`
 
-The actual app logic, split by who's using it. See
-[features.md](features.md) for the full breakdown; summary:
+Where the actual application logic lives, organized by feature/domain rather
+than by file type. Each feature folder is self-contained (its own UI, state,
+and types).
 
-- **`patient/`** — write side: owns the socket connection to the server's
-  `/patient` namespace and the screen that lets a patient fill in and
-  submit their registration.
-- **`staff/`** — read side: owns the socket connection to `/staff`, the
-  registration queue + tracking screen, `localStorage` caching so a
-  refresh doesn't lose the last-seen state, and live staff-presence data.
-- **`registration/`** — shared by both: the `RegistrationForm` component
-  (same component renders editable for patients, read-only for staff), the
-  `useRegistrationForm` state/validation hook, field option lists, the
-  `StaffPresenceStack`/`StaffPresencePortal` presence UI, and the shared
-  TypeScript types both other features import.
+```
+features/
+├── core/
+│   └── registration/  # shared form UI, hooks, and types
+├── patient/           # patient-only domain logic
+└── staff/             # staff-only domain logic
+```
+
+`core/registration` holds what's actually shared between `patient` and
+`staff` (the form, the types, the progress logic). It's not a hard rule that
+`patient` and `staff` can never import each other directly — if something is
+truly one-off, just import it. But once a second feature starts needing the
+same thing, move it into `core/` instead of copy-pasting or reaching across
+siblings repeatedly, so it doesn't turn into two features quietly depending
+on each other's internals.
 
 ## `utils/`
 
-Small cross-cutting helpers, re-exported from `index.ts`:
-
-- **`cn.ts`** — className merge helper (clsx/tailwind-merge style) used by
-  every component for conditional Tailwind classes.
-- **`local-storage.ts`** — `readCachedJson`, a safe
-  `localStorage.getItem` + `JSON.parse` with an SSR-safe fallback (used by
-  the staff feature to restore state after a refresh).
+Small, generic helpers (styling, storage, etc.) with no domain knowledge —
+shared across features.
 
 ## `documents/`
 
-Project docs that aren't code — `architecture.md` (routes + realtime
-sequence diagrams), `features.md` (what each `features/*` folder does),
-and this file.
+Project documentation that isn't code: this file and `architecture.md` (data
+flow and sequence diagrams).
 
 ## `public/`
 
-Static assets served as-is (currently just `empty-box.png`, used by the
-empty-queue/empty-registration states).
+Static assets served as-is.
 
-## Root config files
+## Root config
 
 `next.config.ts`, `tsconfig.json`, `eslint.config.mjs`, `postcss.config.mjs`,
-`pnpm-workspace.yaml` — standard Next.js/TypeScript/Tailwind tooling config,
-nothing app-specific to call out.
+`pnpm-workspace.yaml` — standard tooling config, nothing app-specific.

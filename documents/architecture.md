@@ -23,10 +23,6 @@ Both `Form` and `Tracker` pages are loaded with `next/dynamic({ ssr: false })`
 — they're pure client components (socket connections, `localStorage`), so
 there's nothing useful to server-render.
 
-## Feature folders
-
-See [features.md](features.md) for what each `features/*` folder does.
-
 ## Sequence: patient types, staff sees it live
 
 ```mermaid
@@ -87,8 +83,7 @@ staff, portaled into the navbar via `StaffPresencePortal`, plus, at a tiny
 `RegistrationQueueList`; on patient, portaled into that same navbar slot
 whenever `staffPresence` is non-empty, and mirrored as a "N staff watching"
 label inside `RegistrationHeader` (which shows a "call staff for help"
-button in that same spot instead when no staff are watching) — see
-[features.md](features.md) for the full breakdown of each piece.
+button in that same spot instead when no staff are watching).
 
 ## Sequence: patient asks for help
 

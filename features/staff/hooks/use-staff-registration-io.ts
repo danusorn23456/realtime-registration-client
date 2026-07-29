@@ -7,7 +7,7 @@ import {
   RegistrationSnapshot,
   StaffPresence,
   UseRegistrationFormErrors,
-} from '@/features/registration';
+} from '@/features/core/registration';
 import { staffIo as socket } from '../services/staff-io';
 import { readCachedJson } from '@/utils';
 import { useCallback, useEffect, useRef, useState } from 'react';
