@@ -1,36 +1,64 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Realtime Registration (client)
+
+A patient registration form that staff can watch fill out live. Two screens,
+one shared form:
+
+- **Patient** (`/registration/form`) — fills in personal details; every
+  field edit and focus change streams to the server as they type.
+- **Staff** (`/registration/tracker`) — sees a queue of in-progress
+  registrations and a live, read-only view of whichever one is selected,
+  including which field the patient currently has focused.
+- Realtime sync happens over socket.io, not polling — see
+  [`documents/architecture.md`](documents/architecture.md) for the data flow,
+  [`documents/structure.md`](documents/structure.md) for what each folder
+  does, and [`documents/features.md`](documents/features.md) for what each
+  `features/*` folder does.
+- Talks to the companion `realtime-registration-server` project (Express +
+  Socket.IO + SQLite) — this app has no backend of its own.
+- Making changes here? Read [`CONTRIBUTING.md`](CONTRIBUTING.md) first —
+  project-specific conventions that aren't obvious from the code alone.
+
+## Prerequisites
+
+- Node.js 20+
+- pnpm (`corepack enable` or `npm i -g pnpm`)
+- The `realtime-registration-server` project running alongside this one —
+  see its README for setup. Without it, both screens will load but nothing
+  will sync.
 
 ## Getting Started
 
-First, run the development server:
+1. Install dependencies:
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+   ```bash
+   pnpm install
+   ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Copy the env example and adjust if needed:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+   ```bash
+   cp .env.example .env
+   ```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+   | Variable                 | Description                                       | Default                 |
+   | ------------------------ | ------------------------------------------------- | ----------------------- |
+   | `NEXT_PUBLIC_SERVER_URL` | URL of the running `realtime-registration-server` | `http://localhost:8000` |
+
+3. Start the server project (in its own directory) so the socket connection
+   has something to talk to.
+
+4. Run the dev server:
+
+   ```bash
+   pnpm dev
+   ```
+
+5. Open the two screens in separate tabs:
+   - Patient: [http://localhost:3000/registration/form](http://localhost:3000/registration/form)
+   - Staff: [http://localhost:3000/registration/tracker](http://localhost:3000/registration/tracker)
 
 ## Learn More
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This project is built with [Next.js](https://nextjs.org) — see the
+[Next.js Documentation](https://nextjs.org/docs) for framework-level features
+and APIs.
