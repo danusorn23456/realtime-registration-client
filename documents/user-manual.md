@@ -12,7 +12,7 @@ visible; step 5 covers the mobile layout below the `768px` tablet breakpoint.
 
 Open the app and pick how you're using it.
 
-![Home screen](assets/preview/desktop-01-home.png)
+![Home screen](../assets/preview/desktop-01-home.png)
 
 - **Continue as Staff** → goes to the tracking queue (`/registration/tracker`).
   Read-only: staff can watch a registration but never edit it.
@@ -27,7 +27,7 @@ required fields are valid (`0/9` at first). The thin bar along the very top
 of the header fills left-to-right with that same percentage, changing color
 as it goes: orange under 50%, yellow from 50–99%, green at 100%.
 
-![Empty registration form](assets/preview/desktop-02-registration-form-empty.png)
+![Empty registration form](../assets/preview/desktop-02-registration-form-empty.png)
 
 Fields:
 
@@ -57,7 +57,7 @@ dot from the two in step 4) as soon as a staff member is actually watching.
 Once every required field is valid, the progress bar turns solid green and
 **Submit** becomes clickable:
 
-![Filled, valid registration form](assets/preview/desktop-03-registration-form-filled.png)
+![Filled, valid registration form](../assets/preview/desktop-03-registration-form-filled.png)
 
 ## 3. Patient: submit
 
@@ -66,7 +66,7 @@ screen — the form is no longer rendered at all. The overlay states the
 reference id and submission time in one line, and offers a **New
 registration** button.
 
-![Registration success overlay](assets/preview/desktop-04-registration-form-submitted.png)
+![Registration success overlay](../assets/preview/desktop-04-registration-form-submitted.png)
 
 **New registration** disconnects and reconnects the patient's socket (so the
 server hands back a fresh reference id) and resets the form back to empty —
@@ -94,11 +94,11 @@ dot above.
 While the patient still has a field focused (before submitting), the row
 shows the blue dot:
 
-![Staff tracker — blue dot while a field is focused](assets/preview/desktop-03b-staff-tracker-in-progress.png)
+![Staff tracker — blue dot while a field is focused](../assets/preview/desktop-03b-staff-tracker-in-progress.png)
 
 Once they submit, the same dot turns green permanently:
 
-![Staff tracker — queue and live form](assets/preview/desktop-05-staff-tracker-queue.png)
+![Staff tracker — queue and live form](../assets/preview/desktop-05-staff-tracker-queue.png)
 
 Notes on this view:
 
@@ -123,9 +123,9 @@ for help**. The request is broadcast to every connected staff member, not
 just whoever's watching that particular registration — so it shows up in the
 queue list even while staff are looking at someone else's form.
 
-| Patient (after tapping the link)                                                             | Staff (queue, while watching someone else)                                                |
-| -------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| ![Call staff for help — patient view](assets/preview/desktop-06-call-staff-help-patient.png) | ![Call staff for help — staff queue](assets/preview/desktop-07-call-staff-help-queue.png) |
+| Patient (after tapping the link)                                                                | Staff (queue, while watching someone else)                                                   |
+| ----------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| ![Call staff for help — patient view](../assets/preview/desktop-06-call-staff-help-patient.png) | ![Call staff for help — staff queue](../assets/preview/desktop-07-call-staff-help-queue.png) |
 
 On the patient side the link greys out immediately (5s client + server-side
 cooldown). On the staff side the requesting row blinks and swaps its avatar
@@ -137,28 +137,28 @@ registration (highlighted, top of the list) is a different one entirely.
 Below the `768px` tablet breakpoint, the same screens collapse to a single
 column (captured here at 390×844, an iPhone-sized viewport).
 
-| Home                                              | Empty form                                                                 | Success                                                                             |
-| ------------------------------------------------- | -------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| ![Mobile home](assets/preview/mobile-01-home.png) | ![Mobile empty form](assets/preview/mobile-02-registration-form-empty.png) | ![Mobile success overlay](assets/preview/mobile-04-registration-form-submitted.png) |
+| Home                                                 | Empty form                                                                    | Success                                                                                |
+| ---------------------------------------------------- | ----------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| ![Mobile home](../assets/preview/mobile-01-home.png) | ![Mobile empty form](../assets/preview/mobile-02-registration-form-empty.png) | ![Mobile success overlay](../assets/preview/mobile-04-registration-form-submitted.png) |
 
 The staff tracker swaps its two-pane layout for one pane at a time: the
 selected registration's form by default, with a fixed **Back to queue**
 button that slides the queue list in over it.
 
-| Form (default)                                                        | Queue (via "Back to queue")                                             |
-| --------------------------------------------------------------------- | ----------------------------------------------------------------------- |
-| ![Mobile staff form](assets/preview/mobile-05-staff-tracker-form.png) | ![Mobile staff queue](assets/preview/mobile-06-staff-tracker-queue.png) |
+| Form (default)                                                           | Queue (via "Back to queue")                                                |
+| ------------------------------------------------------------------------ | -------------------------------------------------------------------------- |
+| ![Mobile staff form](../assets/preview/mobile-05-staff-tracker-form.png) | ![Mobile staff queue](../assets/preview/mobile-06-staff-tracker-queue.png) |
 
 Same blue-while-focused → green-once-submitted status dot as step 4, at
 mobile width (queue pane, before this patient submitted):
 
-![Mobile staff tracker — blue dot while a field is focused](assets/preview/mobile-03b-staff-tracker-in-progress.png)
+![Mobile staff tracker — blue dot while a field is focused](../assets/preview/mobile-03b-staff-tracker-in-progress.png)
 
 Same call-staff-for-help flow as step 5, at mobile width:
 
-| Patient (after tapping the link)                                                              | Staff (queue)                                                                                   |
-| --------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| ![Mobile call staff for help — patient](assets/preview/mobile-07-call-staff-help-patient.png) | ![Mobile call staff for help — staff queue](assets/preview/mobile-08-call-staff-help-queue.png) |
+| Patient (after tapping the link)                                                                 | Staff (queue)                                                                                      |
+| ------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------- |
+| ![Mobile call staff for help — patient](../assets/preview/mobile-07-call-staff-help-patient.png) | ![Mobile call staff for help — staff queue](../assets/preview/mobile-08-call-staff-help-queue.png) |
 
 ## Reference
 
